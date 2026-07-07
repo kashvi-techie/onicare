@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ONI Care Cinematic Onboarding</title>
+    <style>
+      :root {
+        --cream: #fff6ee;
+        --cream-2: #fde9dd;
+        --paper: rgba(255, 250, 247, 0.78);
+        --peach: #ffb79f;
+        --peach-soft: #ffe1d7;
+        --coral: #f36f62;
+        --coral-dark: #823f39;
+        --plum: #513039;
+        --muted: #7d636a;
+        --lavender: #ded2f2;
+        --lavender-deep: #7661a3;
+        --sage: #cbd8ca;
+        --sage-dark: #74846f;
+        --line: rgba(132, 79, 68, 0.16);
+        --spring: cubic-bezier(0.18, 0.86, 0.24, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 12% 0%, rgba(255, 218, 205, 0.82), transparent 34%),
+          radial-gradient(circle at 92% 10%, rgba(222, 210, 242, 0.58), transparent 28%),
+          #fffaf6;
+        color: var(--plum);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button:active {
+        transform: scale(0.985);
+      }
+
+      .phone {
+        position: relative;
+        width: min(430px, 100vw);
+        height: min(880px, 100vh);
+        overflow: hidden;
+        isolation: isolate;
+        background: linear-gradient(158deg, #fff4eb 0%, #ffece0 54%, #fdf6ee 100%);
+        border: 1px solid rgba(135, 75, 60, 0.14);
+        border-radius: clamp(0px, 7vw, 32px);
+        box-shadow: 0 28px 80px rgba(97, 55, 45, 0.18);
+      }
+
+      .layer {
+        position: absolute;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+
+      .status {
+        position: absolute;
+        z-index: 20;
+        top: 18px;
+        left: 24px;
+        right: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #2c2023;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .signal {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .signal::before {
+        content: "";
+        width: 18px;
+        height: 10px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #21191c 23%, transparent 23% 31%, #21191c 31% 54%, transparent 54% 62%, #21191c 62%);
+      }
+
+      .signal::after {
+        content: "";
+        width: 19px;
+        height: 9px;
+        border: 1.5px solid #21191c;
+        border-radius: 3px;
+        box-shadow: inset 13px 0 0 #21191c;
+      }
+
+      /* Layer 1: background gradient */
+      .background-breath {
+        inset: 0;
+        background:
+          radial-gradient(circle at 52% 35%, rgba(255, 255, 255, 0.68), transparent 32%),
+          radial-gradient(circle at 80% 20%, rgba(255, 183, 159, 0.26), transparent 28%),
+          linear-gradient(160deg, rgba(255, 248, 242, 0.1), rgba(255, 224, 212, 0.24));
+        animation: backgroundBreath 8s ease-in-out infinite alternate;
+      }
+
+      /* Layer 2: clouds / blobs */
+      .cloud {
+        opacity: 0;
+        filter: drop-shadow(0 18px 22px rgba(117, 77, 68, 0.06));
+        animation:
+          cloudIn 1500ms var(--spring) forwards,
+          cloudFloat 9s ease-in-out 2600ms infinite alternate;
+      }
+
+      .cloud.one {
+        width: 170px;
+        height: 116px;
+        left: -38px;
+        bottom: 170px;
+        border-radius: 52% 48% 36% 62% / 62% 34% 66% 38%;
+        background: linear-gradient(150deg, rgba(219, 203, 239, 0.9), rgba(246, 221, 232, 0.68));
+        animation-delay: 700ms, 2600ms;
+      }
+
+      .cloud.two {
+        width: 210px;
+        height: 128px;
+        left: 72px;
+        bottom: 98px;
+        border-radius: 54% 46% 45% 55% / 58% 44% 56% 42%;
+        background: linear-gradient(150deg, rgba(255, 243, 231, 0.96), rgba(255, 201, 176, 0.72));
+        animation-delay: 840ms, 2850ms;
+      }
+
+      .cloud.three {
+        width: 160px;
+        height: 150px;
+        right: -54px;
+        top: 78px;
+        border-radius: 48% 0 0 58%;
+        background: linear-gradient(160deg, rgba(255, 180, 154, 0.82), rgba(244, 143, 125, 0.42));
+        animation-delay: 980ms, 3000ms;
+      }
+
+      .cloud.four {
+        width: 150px;
+        height: 220px;
+        right: -72px;
+        bottom: 160px;
+        border-radius: 70% 0 0 55%;
+        background: linear-gradient(180deg, rgba(210, 197, 231, 0.78), rgba(241, 217, 226, 0.38));
+        animation-delay: 1080ms, 3200ms;
+      }
+
+      /* Layer 3: bottom waves */
+      .wave {
+        left: -34px;
+        right: -34px;
+        bottom: -100px;
+        height: 150px;
+        opacity: 0;
+        border-radius: 52% 48% 0 0 / 72% 68% 0 0;
+        transform: translateY(90px);
+        animation: waveRise 1150ms var(--spring) forwards;
+      }
+
+      .wave.one {
+        background: linear-gradient(90deg, #c8d2c3, #eef1dc 48%, #f7d0c0);
+        animation-delay: 300ms;
+      }
+
+      .wave.two {
+        bottom: -38px;
+        height: 122px;
+        left: -52px;
+        right: 42px;
+        background: linear-gradient(90deg, #d4c5e7, #f6d3bd 56%, #fcb49c);
+        animation-delay: 430ms;
+      }
+
+      .wave.three {
+        bottom: 24px;
+        height: 104px;
+        left: 120px;
+        right: -70px;
+        background: linear-gradient(90deg, #fff1e1, #f7ba9d);
+        animation-delay: 520ms;
+      }
+
+      /* Layer 4 and 5: leaves */
+      .leaf-stem {
+        width: 5px;
+        border-radius: 999px;
+        background: rgba(126, 111, 116, 0.44);
+        opacity: 0;
+        transform-origin: bottom center;
+        animation:
+          leavesIn 1100ms var(--spring) forwards,
+          leafBreathe 7.5s ease-in-out 2800ms infinite alternate;
+      }
+
+      .leaf-stem.left {
+        left: 66px;
+        bottom: 122px;
+        height: 245px;
+        transform: translateX(-70px) rotate(17deg);
+        animation-delay: 1200ms, 3000ms;
+      }
+
+      .leaf-stem.right {
+        right: 56px;
+        bottom: 94px;
+        height: 214px;
+        transform: translateX(70px) rotate(-18deg);
+        background: rgba(96, 119, 97, 0.44);
+        animation-delay: 1320ms, 3200ms;
+      }
+
+      .leaf-stem span {
+        position: absolute;
+        width: 28px;
+        height: 66px;
+        border-radius: 100% 0 100% 0;
+        background: linear-gradient(160deg, #c7b1e5, #e1c7e6);
+        box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.34);
+      }
+
+      .leaf-stem.left span:nth-child(1) { left: -24px; top: 18px; transform: rotate(-42deg); }
+      .leaf-stem.left span:nth-child(2) { right: -27px; top: 56px; transform: rotate(38deg); }
+      .leaf-stem.left span:nth-child(3) { left: -24px; top: 104px; transform: rotate(-42deg); }
+      .leaf-stem.left span:nth-child(4) { right: -26px; top: 148px; transform: rotate(38deg); }
+      .leaf-stem.left span:nth-child(5) { left: -22px; top: 190px; transform: rotate(-42deg); }
+
+      .leaf-stem.right span {
+        width: 35px;
+        height: 74px;
+        background: linear-gradient(160deg, #bccbb7, #e4c8bc);
+      }
+
+      .leaf-stem.right span:nth-child(1) { left: -30px; top: 22px; transform: rotate(-38deg); }
+      .leaf-stem.right span:nth-child(2) { right: -31px; top: 62px; transform: rotate(38deg); }
+      .leaf-stem.right span:nth-child(3) { left: -29px; top: 112px; transform: rotate(-38deg); }
+      .leaf-stem.right span:nth-child(4) { right: -28px; top: 154px; transform: rotate(38deg); }
+
+      /* Layer 6: glowing rings */
+      .ring {
+        left: 50%;
+        top: 190px;
+        width: 290px;
+        height: 290px;
+        margin-left: -145px;
+        border: 1.3px solid rgba(255, 255, 255, 0.9);
+        border-radius: 999px;
+        opacity: 0;
+        box-shadow:
+          0 0 18px rgba(255, 255, 255, 0.48),
+          inset 0 0 24px rgba(255, 255, 255, 0.24);
+        animation: ringAppear 1300ms ease-out 1600ms forwards, ringPulse 5.8s ease-in-out 3100ms infinite;
+      }
+
+      .ring.two {
+        width: 238px;
+        height: 238px;
+        margin-left: -119px;
+        top: 216px;
+        border-color: rgba(255, 255, 255, 0.64);
+        animation-delay: 1740ms, 3260ms;
+      }
+
+      .hero-glow {
+        z-index: 6;
+        left: 50%;
+        top: 242px;
+        width: 300px;
+        height: 300px;
+        margin-left: -150px;
+        border-radius: 999px;
+        opacity: 0;
+        background:
+          radial-gradient(circle, rgba(255, 255, 255, 0.62) 0 16%, rgba(255, 210, 191, 0.5) 34%, rgba(255, 177, 151, 0.24) 56%, transparent 72%);
+        filter: blur(4px);
+        animation: glowArrive 1400ms ease-out 1580ms forwards, glowPulse 6.2s ease-in-out 3100ms infinite;
+      }
+
+      .ring-dot {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: white;
+        box-shadow: 0 0 18px rgba(255, 255, 255, 0.94);
+      }
+
+      .ring-dot.one { left: 52px; top: 48px; }
+      .ring-dot.two { right: 34px; top: 96px; }
+      .ring-dot.three { right: 24px; bottom: 72px; }
+
+      /* Layer 7: floating decorative circles */
+      .float {
+        border-radius: 999px;
+        opacity: 0;
+        filter: drop-shadow(0 12px 16px rgba(86, 54, 62, 0.16));
+        animation: floatIn 900ms var(--spring) forwards, floatDrift 7.8s ease-in-out 3300ms infinite alternate;
+      }
+
+      .float.one {
+        width: 34px;
+        height: 34px;
+        left: 58px;
+        top: 86px;
+        background: linear-gradient(150deg, #d8c7f0, #bfa8df);
+        animation-delay: 1900ms, 3300ms;
+      }
+
+      .float.two {
+        width: 56px;
+        height: 120px;
+        left: -28px;
+        top: 180px;
+        background: rgba(206, 186, 225, 0.66);
+        border-radius: 0 64px 64px 0;
+        animation-delay: 2040ms, 3450ms;
+      }
+
+      .float.three {
+        width: 126px;
+        height: 126px;
+        right: -72px;
+        top: 108px;
+        background: rgba(255, 165, 137, 0.58);
+        animation-delay: 2180ms, 3600ms;
+      }
+
+      .float.four {
+        width: 12px;
+        height: 12px;
+        right: 53px;
+        bottom: 260px;
+        background: #f07a61;
+        animation-delay: 2320ms, 3750ms;
+      }
+
+      /* Layer 8: pregnant woman hero */
+      .mother-wrap {
+        z-index: 8;
+        left: 50%;
+        bottom: -12px;
+        width: 378px;
+        height: 620px;
+        opacity: 1;
+        transform: translate(-50%, 112%);
+        animation: motherRise 1900ms cubic-bezier(0.16, 0.78, 0.18, 1) 2300ms forwards;
+      }
+
+      .mother {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 55%;
+        mix-blend-mode: multiply;
+        filter: saturate(1.02) contrast(1.03);
+        -webkit-mask-image: radial-gradient(ellipse at 50% 48%, #000 48%, rgba(0, 0, 0, 0.8) 58%, transparent 74%);
+        mask-image: radial-gradient(ellipse at 50% 48%, #000 48%, rgba(0, 0, 0, 0.8) 58%, transparent 74%);
+        animation: motherBreath 6.4s ease-in-out 4300ms infinite alternate;
+      }
+
+      .phone.is-phone .mother-wrap,
+      .phone.is-otp .mother-wrap,
+      .phone.is-consent .mother-wrap {
+        animation: none;
+        transform: translate(-50%, -13%) scale(0.88);
+        transition: transform 980ms var(--spring);
+      }
+
+      .phone.is-dashboard .mother-wrap {
+        display: none;
+      }
+
+      .welcome {
+        position: absolute;
+        z-index: 14;
+        top: 118px;
+        left: 28px;
+        right: 28px;
+        text-align: center;
+      }
+
+      .welcome h1,
+      .welcome p {
+        margin: 0;
+      }
+
+      .welcome h1 {
+        opacity: 0;
+        transform: translateY(14px);
+        color: var(--coral-dark);
+        font-size: 28px;
+        line-height: 1.08;
+        font-weight: 900;
+        letter-spacing: 0;
+        animation: copyIn 820ms var(--spring) 4300ms forwards;
+      }
+
+      .welcome p {
+        margin-top: 14px;
+        opacity: 0;
+        transform: translateY(12px);
+        color: #69444a;
+        font-size: 15px;
+        font-weight: 650;
+        animation: copyIn 760ms var(--spring) 4680ms forwards;
+      }
+
+      .options {
+        position: absolute;
+        z-index: 15;
+        left: 26px;
+        right: 26px;
+        bottom: 150px;
+        display: grid;
+        gap: 10px;
+        opacity: 0;
+        transform: translateY(26px);
+        pointer-events: none;
+        animation: optionsIn 860ms var(--spring) 5200ms forwards;
+      }
+
+      .phone.is-phone .welcome,
+      .phone.is-otp .welcome,
+      .phone.is-consent .welcome,
+      .phone.is-dashboard .welcome,
+      .phone.is-phone .options,
+      .phone.is-otp .options,
+      .phone.is-consent .options,
+      .phone.is-dashboard .options {
+        opacity: 0;
+        transform: translateY(16px);
+        pointer-events: none;
+        transition: opacity 300ms ease, transform 500ms var(--spring);
+      }
+
+      .choice {
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 21px;
+        border: 1px solid rgba(255, 255, 255, 0.86);
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--plum);
+        box-shadow: 0 18px 46px rgba(94, 55, 48, 0.12);
+        backdrop-filter: blur(22px);
+        cursor: pointer;
+        transition: transform 190ms ease, box-shadow 190ms ease, background 190ms ease;
+      }
+
+      .choice.primary {
+        color: #fff;
+        background: linear-gradient(135deg, rgba(255, 138, 119, 0.96), rgba(238, 101, 91, 0.96));
+        box-shadow: 0 20px 54px rgba(226, 106, 91, 0.26);
+      }
+
+      .choice:active {
+        transform: scale(0.985);
+      }
+
+      .choice-icon {
+        flex: 0 0 auto;
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.28);
+        font-weight: 900;
+      }
+
+      .choice.secondary .choice-icon {
+        background: rgba(222, 210, 242, 0.78);
+        color: var(--lavender-deep);
+      }
+
+      .choice-main {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .choice-title {
+        font-size: 16px;
+        font-weight: 850;
+      }
+
+      .coming {
+        padding: 5px 8px;
+        border-radius: 999px;
+        background: rgba(238, 224, 246, 0.9);
+        color: var(--lavender-deep);
+        font-size: 10px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .phone-card,
+      .sheet,
+      .otp,
+      .consent,
+      .dashboard {
+        position: absolute;
+        z-index: 18;
+      }
+
+      .phone-card {
+        left: 22px;
+        right: 22px;
+        bottom: 18px;
+        padding: 26px 18px 18px;
+        border-radius: 30px;
+        background: rgba(255, 249, 246, 0.83);
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        box-shadow: 0 -20px 68px rgba(95, 57, 49, 0.18);
+        backdrop-filter: blur(26px);
+        text-align: center;
+        opacity: 0;
+        transform: translateY(120px);
+        pointer-events: none;
+      }
+
+      .phone.is-phone .phone-card {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        transition: opacity 380ms ease 240ms, transform 820ms var(--spring) 240ms;
+      }
+
+      .phone-card h2,
+      .otp h2,
+      .consent h2,
+      .dashboard h2 {
+        margin: 0;
+        color: #2f2027;
+        font-size: 20px;
+        letter-spacing: 0;
+      }
+
+      .phone-card p,
+      .otp p,
+      .consent p {
+        margin: 10px 0 18px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .field {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 48px;
+        margin-bottom: 14px;
+        padding: 0 14px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(122, 82, 96, 0.18);
+        text-align: left;
+      }
+
+      .field span {
+        color: var(--plum);
+        font-weight: 800;
+        padding-right: 10px;
+        border-right: 1px solid rgba(122, 82, 96, 0.18);
+      }
+
+      .field input {
+        min-width: 0;
+        flex: 1;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--plum);
+        font-size: 15px;
+      }
+
+      .field input::placeholder {
+        color: rgba(88, 62, 69, 0.42);
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 49px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        color: #fff;
+        background: linear-gradient(135deg, #ff8a78, #ef6a61);
+        font-weight: 850;
+        box-shadow: 0 16px 34px rgba(238, 105, 92, 0.24);
+        cursor: pointer;
+      }
+
+      .sheet-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        display: grid;
+        align-items: end;
+        background: rgba(60, 42, 44, 0);
+        pointer-events: none;
+        transition: background 260ms ease;
+      }
+
+      .sheet-wrap.show {
+        background: rgba(60, 42, 44, 0.28);
+        pointer-events: auto;
+      }
+
+      .sheet {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 12px 30px 18px;
+        border-radius: 32px 32px 0 0;
+        background: rgba(255, 250, 247, 0.94);
+        text-align: center;
+        box-shadow: 0 -24px 70px rgba(80, 54, 58, 0.18);
+        transform: translateY(110%);
+        transition: transform 620ms var(--spring);
+      }
+
+      .sheet-wrap.show .sheet {
+        transform: translateY(0);
+      }
+
+      .grab {
+        width: 42px;
+        height: 4px;
+        margin: 0 auto 16px;
+        border-radius: 999px;
+        background: rgba(103, 69, 76, 0.16);
+      }
+
+      .sheet h2 {
+        margin: 0;
+        color: var(--plum);
+        font-size: 22px;
+      }
+
+      .sheet p {
+        margin: 8px 0 16px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .otp,
+      .consent {
+        left: 20px;
+        right: 20px;
+        bottom: 18px;
+        padding: 28px 22px 20px;
+        border-radius: 30px 30px 0 0;
+        background: rgba(255, 250, 247, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(26px);
+        text-align: center;
+        box-shadow: 0 -22px 70px rgba(90, 54, 48, 0.16);
+        opacity: 0;
+        transform: translateY(100px);
+        pointer-events: none;
+      }
+
+      .phone.is-otp .otp,
+      .phone.is-consent .consent {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        transition: opacity 360ms ease, transform 760ms var(--spring);
+      }
+
+      .otp-boxes {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 7px;
+        margin: 20px 0 20px;
+      }
+
+      .otp-boxes input {
+        width: 100%;
+        aspect-ratio: 0.84;
+        border-radius: 12px;
+        border: 1px solid rgba(122, 82, 96, 0.2);
+        background: rgba(255, 255, 255, 0.76);
+        text-align: center;
+        outline: 0;
+        font-weight: 900;
+        color: var(--plum);
+      }
+
+      .timer {
+        margin-bottom: 18px;
+        color: #b65550;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .back {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.68);
+        color: var(--plum);
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .bullets {
+        margin: 18px 0 16px;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+        list-style: none;
+        text-align: left;
+      }
+
+      .bullets li {
+        padding: 12px 12px 12px 36px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.62);
+        color: #59454b;
+        font-size: 13px;
+        line-height: 1.35;
+        position: relative;
+      }
+
+      .bullets li::before {
+        content: "";
+        position: absolute;
+        left: 13px;
+        top: 16px;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--coral);
+      }
+
+      .doctor-note,
+      .change-note {
+        margin: 12px 0;
+        color: #6d5960;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .preference {
+        display: grid;
+        gap: 10px;
+        margin: 14px 0;
+      }
+
+      .pref {
+        min-height: 45px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.66);
+        border: 1px solid rgba(122, 82, 96, 0.16);
+        color: var(--plum);
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .dashboard {
+        inset: 0;
+        padding: 18px 18px 76px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 72% 18%, rgba(255, 198, 174, 0.44), transparent 28%),
+          radial-gradient(circle at 12% 28%, rgba(222, 210, 242, 0.62), transparent 18%),
+          linear-gradient(180deg, #fff3ea 0%, #fff9f5 62%, #fff1e9 100%);
+        opacity: 0;
+        transform: translateY(24px);
+        pointer-events: none;
+      }
+
+      .phone.is-dashboard .dashboard {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        transition: opacity 420ms ease, transform 680ms var(--spring);
+      }
+
+      .dash-blob,
+      .dash-leaf,
+      .dash-glow {
+        position: absolute;
+        pointer-events: none;
+      }
+
+      .dash-blob.one {
+        width: 116px;
+        height: 158px;
+        left: -58px;
+        top: 166px;
+        border-radius: 0 82px 82px 0;
+        background: rgba(210, 196, 232, 0.52);
+        animation: dashFloat 8.5s ease-in-out infinite alternate;
+      }
+
+      .dash-blob.two {
+        width: 126px;
+        height: 126px;
+        right: -74px;
+        top: 78px;
+        border-radius: 999px;
+        background: rgba(255, 177, 151, 0.5);
+        animation: dashFloat 9.5s ease-in-out 800ms infinite alternate;
+      }
+
+      .dash-glow {
+        left: 50%;
+        top: 102px;
+        width: 330px;
+        height: 330px;
+        margin-left: -165px;
+        border-radius: 999px;
+        background:
+          radial-gradient(circle, rgba(255, 255, 255, 0.52), rgba(255, 196, 174, 0.25) 48%, transparent 72%);
+        filter: blur(3px);
+        animation: glowPulse 6s ease-in-out infinite;
+      }
+
+      .dash-leaf {
+        width: 4px;
+        height: 150px;
+        bottom: 278px;
+        border-radius: 999px;
+        background: rgba(126, 111, 116, 0.28);
+        animation: dashLeaf 7.5s ease-in-out infinite alternate;
+      }
+
+      .dash-leaf.left { left: 58px; transform: rotate(18deg); }
+      .dash-leaf.right { right: 54px; bottom: 292px; transform: rotate(-18deg); background: rgba(96, 119, 97, 0.28); }
+
+      .dash-leaf span {
+        position: absolute;
+        width: 24px;
+        height: 56px;
+        border-radius: 100% 0 100% 0;
+        background: linear-gradient(160deg, rgba(199, 177, 229, 0.72), rgba(226, 199, 230, 0.5));
+      }
+
+      .dash-leaf.right span {
+        background: linear-gradient(160deg, rgba(188, 203, 183, 0.72), rgba(245, 197, 178, 0.5));
+      }
+
+      .dash-leaf span:nth-child(1) { top: 18px; left: -22px; transform: rotate(-40deg); }
+      .dash-leaf span:nth-child(2) { top: 58px; right: -23px; transform: rotate(38deg); }
+      .dash-leaf span:nth-child(3) { top: 98px; left: -21px; transform: rotate(-40deg); }
+
+      .dashboard-head {
+        position: relative;
+        z-index: 4;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        padding-top: 32px;
+      }
+
+      .dash-greeting h2 {
+        margin: 0;
+        color: #35232b;
+        font-size: 22px;
+        line-height: 1.08;
+        letter-spacing: 0;
+      }
+
+      .dash-greeting p {
+        margin: 7px 0 0;
+        color: #b45550;
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .dash-icons {
+        display: flex;
+        gap: 8px;
+      }
+
+      .icon-btn {
+        width: 39px;
+        height: 39px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.68);
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        color: var(--plum);
+        box-shadow: 0 12px 28px rgba(91, 59, 52, 0.08);
+        cursor: pointer;
+      }
+
+      .partner-on {
+        color: #fff;
+        background: linear-gradient(145deg, #9a83c6, #f28b7c);
+      }
+
+      .dashboard-hero {
+        position: relative;
+        z-index: 3;
+        height: 390px;
+        margin: -2px -18px 0;
+      }
+
+      .dashboard-mother {
+        position: absolute;
+        left: -44px;
+        bottom: -44px;
+        width: 520px;
+        height: 570px;
+        object-fit: cover;
+        object-position: 58% 45%;
+        mix-blend-mode: multiply;
+        -webkit-mask-image: radial-gradient(ellipse at 50% 48%, #000 54%, rgba(0, 0, 0, 0.82) 66%, transparent 83%);
+        mask-image: radial-gradient(ellipse at 50% 48%, #000 54%, rgba(0, 0, 0, 0.82) 66%, transparent 83%);
+        animation: motherBreath 6.5s ease-in-out infinite alternate;
+      }
+
+      .belly-zone {
+        position: absolute;
+        z-index: 5;
+        left: 176px;
+        top: 268px;
+        width: 124px;
+        height: 124px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(241, 91, 74, 0.38), rgba(255, 177, 151, 0.24) 52%, transparent 72%);
+        border: 1px solid rgba(255, 255, 255, 0.46);
+        box-shadow: 0 0 36px rgba(236, 92, 76, 0.26);
+        cursor: pointer;
+        animation: bellyBreath 4.8s ease-in-out infinite;
+      }
+
+      .belly-zone.kick {
+        animation: bellyKick 720ms ease-out, bellyBreath 4.8s ease-in-out 720ms infinite;
+      }
+
+      .baby-silhouette {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 68px;
+        height: 88px;
+        transform: translate(-50%, -50%) scale(var(--baby-scale, 0.72));
+        filter: drop-shadow(0 8px 12px rgba(111, 38, 30, 0.18));
+      }
+
+      .baby-silhouette::before,
+      .baby-silhouette::after {
+        content: "";
+        position: absolute;
+        background: rgba(255, 215, 199, 0.94);
+      }
+
+      .baby-silhouette::before {
+        width: 28px;
+        height: 28px;
+        left: 26px;
+        top: 4px;
+        border-radius: 999px;
+      }
+
+      .baby-silhouette::after {
+        width: 42px;
+        height: 56px;
+        left: 12px;
+        top: 28px;
+        border-radius: 54% 46% 48% 52%;
+        transform: rotate(-21deg);
+      }
+
+      .baby-limb {
+        position: absolute;
+        width: 28px;
+        height: 9px;
+        border-radius: 999px;
+        background: rgba(255, 215, 199, 0.94);
+      }
+
+      .baby-limb.arm { left: 8px; top: 42px; transform: rotate(28deg); }
+      .baby-limb.leg { right: 2px; bottom: 16px; transform: rotate(-34deg); }
+
+      .belly-zone.week-8 { --baby-scale: 0.34; }
+      .belly-zone.week-12 { --baby-scale: 0.5; }
+      .belly-zone.week-20 { --baby-scale: 0.68; }
+      .belly-zone.week-24 { --baby-scale: 0.78; }
+      .belly-zone.week-32 { --baby-scale: 0.92; }
+      .belly-zone.week-38 { --baby-scale: 1; }
+
+      .belly-zone.kick .baby-silhouette {
+        animation: babyKick 580ms ease-out;
+      }
+
+      .baby-bubble {
+        position: absolute;
+        left: 198px;
+        top: 196px;
+        z-index: 8;
+        padding: 9px 12px;
+        border-radius: 16px 16px 16px 5px;
+        background: rgba(255, 250, 247, 0.88);
+        color: #8b3d3a;
+        font-size: 12px;
+        font-weight: 850;
+        box-shadow: 0 14px 30px rgba(91, 55, 49, 0.14);
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+        pointer-events: none;
+      }
+
+      .baby-bubble.show {
+        animation: bubbleShow 2s ease-out forwards;
+      }
+
+      .focus-card,
+      .growth-card,
+      .quick-actions,
+      .bottom-nav {
+        position: relative;
+        z-index: 6;
+      }
+
+      .focus-card {
+        margin-top: -22px;
+        padding: 14px 16px;
+        border-radius: 23px;
+        background: rgba(255, 255, 255, 0.76);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        box-shadow: 0 18px 48px rgba(91, 59, 52, 0.11);
+        backdrop-filter: blur(22px);
+      }
+
+      .mini {
+        margin-bottom: 7px;
+        color: #b45550;
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .focus-card h3,
+      .growth-copy strong {
+        margin: 0;
+        color: #2f2027;
+        font-size: 17px;
+        line-height: 1.22;
+      }
+
+      .focus-card p {
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .growth-card {
+        margin-top: 9px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 50px 1fr auto;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 13px;
+        border-radius: 21px;
+        background: rgba(255, 255, 255, 0.66);
+        border: 1px solid rgba(122, 82, 96, 0.1);
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .growth-baby {
+        width: 48px;
+        height: 48px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(241, 91, 74, 0.42), rgba(255, 218, 206, 0.8));
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 20px;
+        box-shadow: 0 10px 24px rgba(237, 103, 84, 0.22);
+      }
+
+      .growth-copy span {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .progress {
+        margin-top: 8px;
+        height: 5px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(130, 87, 92, 0.1);
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        width: var(--progress, 30%);
+        border-radius: inherit;
+        background: linear-gradient(90deg, #f36f62, #f7b59d);
+      }
+
+      .pregnancy-timeline {
+        margin-top: 7px;
+      }
+
+      .timeline-labels {
+        display: flex;
+        justify-content: space-between;
+        color: rgba(79, 60, 67, 0.58);
+        font-size: 9px;
+        font-weight: 800;
+      }
+
+      .timeline-track {
+        position: relative;
+        height: 7px;
+        margin-top: 4px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #f7d4dd 0 30%, #f7c5aa 30% 65%, #d9c9ef 65% 100%);
+      }
+
+      .timeline-track::after {
+        content: "";
+        position: absolute;
+        left: 60%;
+        top: 50%;
+        width: 13px;
+        height: 13px;
+        border: 2px solid white;
+        border-radius: 999px;
+        background: #f36f62;
+        box-shadow: 0 0 0 5px rgba(243, 111, 98, 0.16);
+        transform: translate(-50%, -50%);
+      }
+
+      .timeline-week {
+        margin-top: 4px;
+        color: #b45550;
+        font-size: 10px;
+        font-weight: 900;
+      }
+
+      .quick-actions {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 7px;
+      }
+
+      .quick-action {
+        min-height: 46px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        gap: 3px;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        color: var(--plum);
+        font-size: 8px;
+        font-weight: 800;
+        box-shadow: 0 10px 22px rgba(91, 59, 52, 0.07);
+      }
+
+      .quick-action span {
+        font-size: 15px;
+      }
+
+      .bottom-nav {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 14px;
+        height: 56px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: center;
+        border-radius: 28px;
+        background: rgba(255, 250, 247, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        box-shadow: 0 -8px 30px rgba(91, 59, 52, 0.09);
+        backdrop-filter: blur(24px);
+      }
+
+      .nav-item {
+        display: grid;
+        place-items: center;
+        gap: 2px;
+        color: #6a565d;
+        font-size: 9px;
+        font-weight: 800;
+      }
+
+      .nav-item.active {
+        color: var(--coral);
+      }
+
+      .ask-oni {
+        width: 58px;
+        height: 58px;
+        margin-top: -22px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        color: white;
+        background: linear-gradient(145deg, #ff8c7a, #ef675d);
+        font-size: 10px;
+        font-weight: 900;
+        box-shadow: 0 18px 36px rgba(235, 97, 85, 0.34);
+      }
+
+      .growth-sheet-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 38;
+        display: grid;
+        align-items: end;
+        background: rgba(60, 42, 44, 0);
+        pointer-events: none;
+        transition: background 260ms ease;
+      }
+
+      .growth-sheet-wrap.show {
+        background: rgba(60, 42, 44, 0.28);
+        pointer-events: auto;
+      }
+
+      .growth-sheet {
+        max-height: 78vh;
+        overflow: auto;
+        padding: 12px 18px 20px;
+        border-radius: 30px 30px 0 0;
+        background: rgba(255, 250, 247, 0.96);
+        box-shadow: 0 -24px 70px rgba(80, 54, 58, 0.2);
+        transform: translateY(110%);
+        transition: transform 640ms var(--spring);
+      }
+
+      .growth-sheet-wrap.show .growth-sheet {
+        transform: translateY(0);
+      }
+
+      .sheet-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin: 8px 0 14px;
+      }
+
+      .sheet-head h2 {
+        margin: 0;
+        color: var(--plum);
+        font-size: 22px;
+      }
+
+      .sheet-head p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .close-sheet {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: rgba(122, 82, 96, 0.08);
+        color: var(--plum);
+        font-size: 18px;
+      }
+
+      .sheet-grid {
+        display: grid;
+        grid-template-columns: 82px 1fr;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .womb-preview {
+        width: 82px;
+        height: 82px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle, rgba(241, 91, 74, 0.5), rgba(255, 215, 199, 0.9));
+        color: white;
+        font-size: 38px;
+        box-shadow: 0 18px 34px rgba(237, 103, 84, 0.24);
+      }
+
+      .fact-card,
+      .simple-list {
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(122, 82, 96, 0.1);
+        padding: 13px;
+      }
+
+      .fact-card strong,
+      .simple-list strong {
+        display: block;
+        color: #7e3f46;
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      .fact-card p,
+      .simple-list p {
+        margin: 0;
+        color: #4f3c43;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .simple-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      @keyframes backgroundBreath {
+        to { transform: scale(1.02); }
+      }
+
+      @keyframes waveRise {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes cloudIn {
+        from { opacity: 0; transform: translateY(34px) scale(0.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      @keyframes cloudFloat {
+        from { translate: 0 0; }
+        to { translate: 0 -14px; }
+      }
+
+      @keyframes leavesIn {
+        to { opacity: 1; transform: translateX(0) rotate(var(--rotation, 0deg)); }
+      }
+
+      @keyframes leafBreathe {
+        from { translate: 0 0; }
+        to { translate: 0 -10px; }
+      }
+
+      .leaf-stem.left { --rotation: 17deg; }
+      .leaf-stem.right { --rotation: -18deg; }
+
+      @keyframes ringAppear {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      @keyframes ringPulse {
+        0%, 100% { transform: scale(1); opacity: 0.88; }
+        50% { transform: scale(1.035); opacity: 1; }
+      }
+
+      @keyframes glowArrive {
+        from { opacity: 0; transform: scale(0.86); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      @keyframes glowPulse {
+        0%, 100% { opacity: 0.76; transform: scale(0.98); }
+        50% { opacity: 1; transform: scale(1.08); }
+      }
+
+      @keyframes floatIn {
+        from { opacity: 0; transform: translateY(20px) scale(0.9); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      @keyframes floatDrift {
+        to { transform: translateY(-10px); }
+      }
+
+      @keyframes motherRise {
+        from { transform: translate(-50%, 112%); }
+        to { transform: translate(-50%, 0); }
+      }
+
+      @keyframes motherBreath {
+        from { transform: translateY(0) scale(1); }
+        to { transform: translateY(-8px) scale(1.018); }
+      }
+
+      @keyframes dashFloat {
+        from { translate: 0 0; }
+        to { translate: 0 -16px; }
+      }
+
+      @keyframes dashLeaf {
+        from { translate: 0 0; }
+        to { translate: 0 -12px; }
+      }
+
+      @keyframes bellyBreath {
+        0%, 100% { transform: scale(1); opacity: 0.82; }
+        50% { transform: scale(1.035); opacity: 1; }
+      }
+
+      @keyframes bellyKick {
+        0% { transform: scale(1); box-shadow: 0 0 36px rgba(236, 92, 76, 0.26); }
+        42% { transform: scale(1.14); box-shadow: 0 0 58px rgba(236, 92, 76, 0.46); }
+        100% { transform: scale(1); box-shadow: 0 0 36px rgba(236, 92, 76, 0.26); }
+      }
+
+      @keyframes babyKick {
+        0%, 100% { transform: translate(-50%, -50%) scale(var(--baby-scale, 0.72)) rotate(0deg); }
+        45% { transform: translate(-45%, -54%) scale(var(--baby-scale, 0.72)) rotate(9deg); }
+      }
+
+      @keyframes bubbleShow {
+        0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+        18% { opacity: 1; transform: translateY(0) scale(1); }
+        78% { opacity: 1; transform: translateY(0) scale(1); }
+        100% { opacity: 0; transform: translateY(-8px) scale(0.98); }
+      }
+
+      @keyframes copyIn {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes optionsIn {
+        to { opacity: 1; transform: translateY(0); pointer-events: auto; }
+      }
+
+      @media (max-height: 760px) {
+        .welcome { top: 280px; }
+        .options { bottom: 80px; }
+        .mother-wrap { width: 338px; height: 560px; }
+        .phone-card { bottom: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="phone" id="app">
+      <section class="layer background-breath" aria-hidden="true"></section>
+      <section aria-hidden="true">
+        <div class="layer wave one"></div>
+        <div class="layer wave two"></div>
+        <div class="layer wave three"></div>
+        <div class="layer cloud one"></div>
+        <div class="layer cloud two"></div>
+        <div class="layer cloud three"></div>
+        <div class="layer cloud four"></div>
+        <div class="layer leaf-stem left">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="layer leaf-stem right">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="layer hero-glow"></div>
+        <div class="layer ring one"><i class="ring-dot one"></i><i class="ring-dot two"></i></div>
+        <div class="layer ring two"><i class="ring-dot three"></i></div>
+        <div class="layer float one"></div>
+        <div class="layer float two"></div>
+        <div class="layer float three"></div>
+        <div class="layer float four"></div>
+      </section>
+
+      <div class="layer mother-wrap">
+        <img class="mother" src="public/assets/oni-motherhood-illustration.png" alt="Pregnant mother illustration" />
+      </div>
+
+      <div class="status" aria-hidden="true">
+        <span>9:41</span>
+        <span class="signal"></span>
+      </div>
+
+      <section class="welcome">
+        <h1>Welcome to<br />ONI Care</h1>
+        <p>How can we support you today?</p>
+      </section>
+
+      <section class="options">
+        <button class="choice primary" id="pregnancyCare" data-testid="pregnancy-care">
+          <span class="choice-icon">○</span>
+          <span class="choice-main"><span class="choice-title">Pregnancy Care</span><span>&gt;</span></span>
+        </button>
+        <button class="choice secondary" id="periodCare" data-testid="period-care">
+          <span class="choice-icon">○</span>
+          <span class="choice-main"><span class="choice-title">Period Care</span><span class="coming">Coming Soon</span></span>
+        </button>
+      </section>
+
+      <section class="phone-card" aria-label="Phone number entry">
+        <h2>Let's get started</h2>
+        <p>Enter your mobile number</p>
+        <label class="field">
+          <span>+91</span>
+          <input inputmode="numeric" placeholder="Enter mobile number" aria-label="Mobile number" />
+        </label>
+        <button class="btn" id="continueBtn">Continue</button>
+      </section>
+
+      <section class="otp" aria-label="OTP verification">
+        <button class="back" id="backToPhone" aria-label="Back">&lt;</button>
+        <h2>Verify your number</h2>
+        <p>Enter the 6-digit code sent to<br />+91 98765 43210</p>
+        <div class="otp-boxes">
+          <input maxlength="1" inputmode="numeric" aria-label="OTP digit 1" />
+          <input maxlength="1" inputmode="numeric" aria-label="OTP digit 2" />
+          <input maxlength="1" inputmode="numeric" aria-label="OTP digit 3" />
+          <input maxlength="1" inputmode="numeric" aria-label="OTP digit 4" />
+          <input maxlength="1" inputmode="numeric" aria-label="OTP digit 5" />
+          <input maxlength="1" inputmode="numeric" aria-label="OTP digit 6" />
+        </div>
+        <div class="timer">Resend code in 00:28</div>
+        <button class="btn" id="verifyBtn">Verify</button>
+      </section>
+
+      <section class="consent" aria-label="Interaction preference">
+        <h2>Welcome to ONI</h2>
+        <p>How would you like ONI to respond?</p>
+        <ul class="bullets">
+          <li>I can explain symptoms in simple words.</li>
+          <li>I can guide you through your pregnancy stage.</li>
+          <li>I can help you know when to contact your doctor.</li>
+        </ul>
+        <div class="doctor-note">ONI supports you, but does not replace your doctor.</div>
+        <div class="preference">
+          <button class="pref">Voice + Text</button>
+          <button class="pref">Text Only</button>
+          <button class="pref">Ask Every Time</button>
+        </div>
+        <div class="change-note">You can change this anytime. This is interaction consent, not data consent.</div>
+      </section>
+
+      <section class="dashboard" aria-label="Dashboard preview" data-week="24">
+        <div class="dash-blob one"></div>
+        <div class="dash-blob two"></div>
+        <div class="dash-glow"></div>
+        <div class="dash-leaf left"><span></span><span></span><span></span></div>
+        <div class="dash-leaf right"><span></span><span></span><span></span></div>
+
+        <div class="dashboard-head">
+          <div class="dash-greeting">
+            <h2>Good morning,<br />Mumma</h2>
+            <p id="dashWeekCopy">You're in Week 24.</p>
+          </div>
+          <div class="dash-icons">
+            <button class="icon-btn" aria-label="Notifications">♡</button>
+            <button class="icon-btn partner-on" aria-label="Partner mode" title="Partner mode">P</button>
+          </div>
+        </div>
+
+        <section class="dashboard-hero" aria-label="Baby growth hero">
+          <img class="dashboard-mother" src="public/assets/oni-motherhood-illustration.png" alt="Pregnant mother illustration" />
+          <button class="belly-zone week-24" id="bellyZone" aria-label="Tap belly to feel baby">
+            <span class="baby-silhouette"><i class="baby-limb arm"></i><i class="baby-limb leg"></i></span>
+          </button>
+          <div class="baby-bubble" id="babyBubble">Hii Mumma</div>
+        </section>
+
+        <section class="focus-card">
+          <div class="mini">Today's Focus</div>
+          <h3>Stay hydrated today.</h3>
+          <p>Your body needs extra fluids as your baby keeps growing.</p>
+        </section>
+
+        <button class="growth-card" id="growthCard" aria-label="Open baby growth details">
+          <div class="growth-baby">♡</div>
+          <div class="growth-copy">
+            <strong id="growthTitle">Week 24</strong>
+            <span id="growthText">Your baby is about the size of a papaya. Facial muscles continue developing this week.</span>
+            <div class="pregnancy-timeline" aria-label="Pregnancy progress from Week 1 to Week 40">
+              <div class="timeline-labels"><span>Week 1</span><span>Week 40</span></div>
+              <div class="timeline-track"></div>
+              <div class="timeline-week">Current week: 24</div>
+            </div>
+          </div>
+          <span>&gt;</span>
+        </button>
+
+        <div class="quick-actions" aria-label="Quick actions">
+          <button class="quick-action"><span>♡</span>Ask</button>
+          <button class="quick-action"><span>◌</span>Meds</button>
+          <button class="quick-action"><span>•</span>Water</button>
+          <button class="quick-action"><span>+</span>Symptoms</button>
+          <button class="quick-action"><span>◦</span>Kicks</button>
+          <button class="quick-action"><span>□</span>Visits</button>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Dashboard navigation">
+          <div class="nav-item active"><span>⌂</span>Home</div>
+          <div class="nav-item"><span>▣</span>Journey</div>
+          <button class="ask-oni">Ask<br />ONI</button>
+          <div class="nav-item"><span>◇</span>Learn</div>
+          <div class="nav-item"><span>○</span>Profile</div>
+        </nav>
+
+        <section class="growth-sheet-wrap" id="growthSheet">
+          <div class="growth-sheet" role="dialog" aria-modal="true" aria-labelledby="growthSheetTitle">
+            <div class="grab"></div>
+            <div class="sheet-head">
+              <div>
+                <h2 id="growthSheetTitle">Week 24</h2>
+                <p>Your baby this week</p>
+              </div>
+              <button class="close-sheet" id="closeGrowthSheet" aria-label="Close">×</button>
+            </div>
+            <div class="sheet-grid">
+              <div class="womb-preview">♡</div>
+              <div class="fact-card">
+                <strong>Baby Size</strong>
+                <p id="sheetSize">About the size of a papaya. Around 30 cm and 600 g.</p>
+              </div>
+            </div>
+            <div class="simple-list">
+              <div><strong>What is happening?</strong><p id="sheetMilestones">Your baby can hear familiar sounds and is practicing small facial movements.</p></div>
+              <div><strong>You might feel</strong><p id="sheetFeel">You may notice more movement, back strain, or leg cramps.</p></div>
+              <div><strong>This week's focus</strong><p id="sheetFocus">Drink water often, take short walks, and rest when your body asks.</p></div>
+              <div><strong>Doctor note</strong><p id="sheetDoctor">Call your doctor if swelling, dizziness, or severe pain appears.</p></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="sheet-wrap" id="periodSheet">
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+          <div class="grab"></div>
+          <h2 id="sheetTitle">Period Care</h2>
+          <p>This experience is currently under development and will be available soon.</p>
+          <button class="btn" id="gotItBtn">Got it</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const app = document.getElementById("app");
+      const periodSheet = document.getElementById("periodSheet");
+      const bellyZone = document.getElementById("bellyZone");
+      const babyBubble = document.getElementById("babyBubble");
+      const growthSheet = document.getElementById("growthSheet");
+      let bellyTapTimer;
+
+      document.getElementById("periodCare").addEventListener("click", () => {
+        periodSheet.classList.add("show");
+      });
+
+      document.getElementById("gotItBtn").addEventListener("click", () => {
+        periodSheet.classList.remove("show");
+      });
+
+      periodSheet.addEventListener("click", (event) => {
+        if (event.target === periodSheet) periodSheet.classList.remove("show");
+      });
+
+      document.getElementById("pregnancyCare").addEventListener("click", () => {
+        app.className = "phone is-phone";
+      });
+
+      document.getElementById("continueBtn").addEventListener("click", () => {
+        app.className = "phone is-otp";
+      });
+
+      document.getElementById("backToPhone").addEventListener("click", () => {
+        app.className = "phone is-phone";
+      });
+
+      document.getElementById("verifyBtn").addEventListener("click", () => {
+        app.className = "phone is-consent";
+      });
+
+      document.querySelectorAll(".pref").forEach((button) => {
+        button.addEventListener("click", () => {
+          app.className = "phone is-dashboard";
+        });
+      });
+
+      function babyKick() {
+        bellyZone.classList.remove("kick");
+        babyBubble.classList.remove("show");
+        void bellyZone.offsetWidth;
+        bellyZone.classList.add("kick");
+        babyBubble.classList.add("show");
+        if (navigator.vibrate) navigator.vibrate(12);
+        window.setTimeout(() => babyBubble.classList.remove("show"), 2050);
+      }
+
+      function openGrowthSheet() {
+        growthSheet.classList.add("show");
+        if (navigator.vibrate) navigator.vibrate([8, 30, 8]);
+      }
+
+      bellyZone.addEventListener("click", () => {
+        window.clearTimeout(bellyTapTimer);
+        bellyTapTimer = window.setTimeout(babyKick, 210);
+      });
+
+      bellyZone.addEventListener("dblclick", (event) => {
+        event.preventDefault();
+        window.clearTimeout(bellyTapTimer);
+        openGrowthSheet();
+      });
+
+      document.getElementById("growthCard").addEventListener("click", openGrowthSheet);
+      document.getElementById("closeGrowthSheet").addEventListener("click", () => growthSheet.classList.remove("show"));
+      growthSheet.addEventListener("click", (event) => {
+        if (event.target === growthSheet) growthSheet.classList.remove("show");
+      });
+    </script>
+  </body>
+</html>
