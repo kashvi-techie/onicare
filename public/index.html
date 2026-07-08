@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -1354,6 +1354,300 @@
         font-size: 15px;
       }
 
+      .dashboard.profile-mode .dashboard-head,
+      .dashboard.profile-mode .dashboard-hero,
+      .dashboard.profile-mode .focus-card,
+      .dashboard.profile-mode .growth-card,
+      .dashboard.profile-mode .quick-actions {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 260ms ease, transform 360ms var(--spring);
+      }
+
+      .profile-workload {
+        position: absolute;
+        z-index: 7;
+        inset: 0 0 74px;
+        padding: 20px 16px 18px;
+        overflow-y: auto;
+        opacity: 0;
+        transform: translateY(22px);
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 80% 6%, rgba(222, 210, 242, 0.58), transparent 30%),
+          linear-gradient(180deg, rgba(255, 249, 245, 0.98), rgba(255, 239, 232, 0.96));
+      }
+
+      .dashboard.profile-mode .profile-workload {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        transition: opacity 360ms ease, transform 620ms var(--spring);
+      }
+
+      .profile-kicker {
+        color: #b45550;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .profile-workload h2 {
+        margin: 6px 0 6px;
+        color: #2f2027;
+        font-size: 23px;
+        line-height: 1.05;
+      }
+
+      .profile-workload .intro {
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .work-card {
+        margin-bottom: 12px;
+        padding: 14px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(122, 82, 96, 0.13);
+        box-shadow: 0 14px 34px rgba(97, 57, 50, 0.08);
+      }
+
+      .work-card h3 {
+        margin: 0 0 10px;
+        color: #34252d;
+        font-size: 15px;
+      }
+
+      .chat-row {
+        max-width: 92%;
+        margin-bottom: 8px;
+        padding: 11px 12px;
+        border-radius: 17px;
+        color: #3d2b33;
+        font-size: 12px;
+        line-height: 1.4;
+        animation: softFade 360ms ease both;
+      }
+
+      .chat-row.user {
+        margin-left: auto;
+        color: white;
+        background: linear-gradient(135deg, #f47b70, #9e7ed8);
+      }
+
+      .chat-row.ai {
+        background: #fff7f2;
+      }
+
+      .inline-actions,
+      .triage-grid,
+      .indicator-grid,
+      .doctor-metrics,
+      .complaint-tags,
+      .system-flow {
+        display: grid;
+        gap: 8px;
+      }
+
+      .inline-actions,
+      .overview-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .soft-btn {
+        border: 1px solid rgba(122, 82, 96, 0.14);
+        border-radius: 14px;
+        padding: 10px;
+        color: var(--plum);
+        background: #fffaf6;
+        font-weight: 850;
+      }
+
+      .triage-grid,
+      .doctor-metrics,
+      .complaint-tags {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .triage-pill,
+      .status-tag {
+        border-radius: 16px;
+        padding: 10px 8px;
+        font-size: 11px;
+        font-weight: 900;
+        line-height: 1.25;
+      }
+
+      .green { color: #2e754d; background: #edf8f0; border: 1px solid #ccebd7; }
+      .yellow { color: #8b641e; background: #fff5d8; border: 1px solid #efd992; }
+      .red { color: #b83e3f; background: #fff0ee; border: 1px solid #f6c0bd; }
+
+      .timeline-list,
+      .issue-list,
+      .summary-grid,
+      .system-flow {
+        display: grid;
+        gap: 8px;
+      }
+
+      .timeline-event {
+        display: grid;
+        grid-template-columns: 58px 1fr auto;
+        align-items: center;
+        gap: 8px;
+        color: #4c3840;
+        font-size: 12px;
+        animation: softFade 420ms ease both;
+      }
+
+      .timeline-event strong {
+        color: #2f2027;
+      }
+
+      .overview-item,
+      .metric,
+      .issue-row,
+      .summary-row,
+      .flow-step {
+        border-radius: 16px;
+        background: #fff8f4;
+        padding: 10px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .overview-item strong,
+      .metric strong,
+      .issue-row strong,
+      .summary-row strong,
+      .flow-step strong {
+        display: block;
+        color: #2f2027;
+        font-size: 12px;
+      }
+
+      .indicator-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .indicator {
+        border-radius: 15px;
+        padding: 9px 4px;
+        background: #fff8f4;
+        text-align: center;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .indicator span {
+        display: block;
+        height: 5px;
+        margin-top: 5px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #f47b70, #bda6e8);
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .tab-btn {
+        flex: 1;
+        border: 0;
+        border-radius: 999px;
+        padding: 10px;
+        color: var(--muted);
+        background: #fff8f4;
+        font-weight: 900;
+      }
+
+      .tab-btn.active {
+        color: white;
+        background: linear-gradient(135deg, #f47b70, #9e7ed8);
+      }
+
+      .issue-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        animation: issueGlow 3.2s ease-in-out infinite;
+      }
+
+      .metric {
+        text-align: center;
+      }
+
+      .critical-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .critical-patient {
+        border-radius: 16px;
+        padding: 10px;
+        background: #fff3f1;
+        border: 1px solid #f6c0bd;
+        color: #4c3840;
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .critical-patient strong {
+        display: block;
+        color: #2f2027;
+        font-size: 12px;
+      }
+
+      .complaint-tags {
+        margin-top: 10px;
+      }
+
+      .complaint-tags span {
+        border-radius: 999px;
+        padding: 8px 6px;
+        background: #fff8f4;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 850;
+        text-align: center;
+      }
+
+      .summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .summary-row span {
+        color: #2f2027;
+        font-weight: 850;
+        text-align: right;
+      }
+
+      .principle-box {
+        margin-bottom: 2px;
+        padding: 14px;
+        border-radius: 22px;
+        color: #59343d;
+        background: linear-gradient(135deg, rgba(255, 214, 202, 0.75), rgba(222, 210, 242, 0.6));
+        font-size: 13px;
+        font-weight: 850;
+        line-height: 1.45;
+      }
+
       .bottom-nav {
         position: absolute;
         left: 18px;
@@ -1371,12 +1665,15 @@
       }
 
       .nav-item {
+        border: 0;
+        background: transparent;
         display: grid;
         place-items: center;
         gap: 2px;
         color: #6a565d;
         font-size: 9px;
         font-weight: 800;
+        font-family: inherit;
       }
 
       .nav-item.active {
@@ -1613,6 +1910,11 @@
         100% { opacity: 0; transform: translateY(-8px) scale(0.98); }
       }
 
+      @keyframes issueGlow {
+        0%, 100% { box-shadow: 0 0 0 rgba(244, 123, 112, 0); }
+        50% { box-shadow: 0 10px 26px rgba(244, 123, 112, 0.12); }
+      }
+
       @keyframes copyIn {
         to { opacity: 1; transform: translateY(0); }
       }
@@ -1671,11 +1973,11 @@
 
       <section class="options">
         <button class="choice primary" id="pregnancyCare" data-testid="pregnancy-care">
-          <span class="choice-icon">â—‹</span>
+          <span class="choice-icon">O</span>
           <span class="choice-main"><span class="choice-title">Pregnancy Care</span><span>&gt;</span></span>
         </button>
         <button class="choice secondary" id="periodCare" data-testid="period-care">
-          <span class="choice-icon">â—‹</span>
+          <span class="choice-icon">O</span>
           <span class="choice-main"><span class="choice-title">Period Care</span><span class="coming">Coming Soon</span></span>
         </button>
       </section>
@@ -1747,7 +2049,7 @@
             <p id="dashWeekCopy">You're in Week 24.</p>
           </div>
           <div class="dash-icons">
-            <button class="icon-btn" aria-label="Notifications">â™¡</button>
+            <button class="icon-btn" aria-label="Notifications">Heart</button>
             <button class="icon-btn partner-on" aria-label="Partner mode" title="Partner mode">P</button>
           </div>
         </div>
@@ -1767,7 +2069,7 @@
         </section>
 
         <button class="growth-card" id="growthCard" aria-label="Open baby growth details">
-          <div class="growth-baby">â™¡</div>
+          <div class="growth-baby">Heart</div>
           <div class="growth-copy">
             <strong id="growthTitle">Week 24</strong>
             <span id="growthText">Your baby is about the size of a papaya. Facial muscles continue developing this week.</span>
@@ -1781,20 +2083,145 @@
         </button>
 
         <div class="quick-actions" aria-label="Quick actions">
-          <button class="quick-action"><span>â™¡</span>Ask</button>
-          <button class="quick-action"><span>â—Œ</span>Meds</button>
-          <button class="quick-action"><span>â€¢</span>Water</button>
+          <button class="quick-action"><span>Heart</span>Ask</button>
+          <button class="quick-action"><span>Med</span>Meds</button>
+          <button class="quick-action"><span>Water</span>Water</button>
           <button class="quick-action"><span>+</span>Symptoms</button>
-          <button class="quick-action"><span>â—¦</span>Kicks</button>
-          <button class="quick-action"><span>â–¡</span>Visits</button>
+          <button class="quick-action"><span>Kick</span>Kicks</button>
+          <button class="quick-action"><span>Visit</span>Visits</button>
         </div>
 
+        <section class="profile-workload" id="profileWorkload" aria-label="Doctor workload concept">
+          <div class="profile-kicker">Doctor workload concept</div>
+          <h2>Structured care, not 200 messages.</h2>
+          <p class="intro">ONI converts patient conversations into triage, health context, and doctor-ready summaries so doctors focus on patients who actually need attention.</p>
+
+          <article class="work-card">
+            <h3>1. Patient AI chat</h3>
+            <div class="chat-row user">I have a severe headache and feel dizzy since morning.</div>
+            <div class="chat-row ai">I am sorry you are feeling this. I will ask only what helps decide the right next step.</div>
+            <div class="chat-row ai">Any blurred vision or nausea?</div>
+            <div class="inline-actions">
+              <button class="soft-btn">Yes</button>
+              <button class="soft-btn">No</button>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <h3>2. Severity classification</h3>
+            <div class="triage-grid">
+              <div class="triage-pill green">Green<br />Routine<br />AI can guide</div>
+              <div class="triage-pill yellow">Yellow<br />Needs doctor review</div>
+              <div class="triage-pill red">Red<br />Urgent<br />Contact doctor</div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <h3>3. Health journey timeline</h3>
+            <div class="timeline-list">
+              <div class="timeline-event"><strong>Week 12</strong><span>Mild nausea - Resolved</span><em class="status-tag green">Green</em></div>
+              <div class="timeline-event"><strong>Week 15</strong><span>Headache - AI-guided</span><em class="status-tag green">Green</em></div>
+              <div class="timeline-event"><strong>Week 18</strong><span>Bleeding - Doctor consulted</span><em class="status-tag red">Red</em></div>
+              <div class="timeline-event"><strong>Week 21</strong><span>BP slightly high - Monitored</span><em class="status-tag yellow">Yellow</em></div>
+              <div class="timeline-event"><strong>Week 26</strong><span>Hospital visit</span><em class="status-tag yellow">Yellow</em></div>
+              <div class="timeline-event"><strong>Week 28</strong><span>Gestational diabetes diagnosed</span><em class="status-tag yellow">Yellow</em></div>
+              <div class="timeline-event"><strong>Week 29</strong><span>Medicine updated</span><em class="status-tag green">Green</em></div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <h3>4. Patient health overview</h3>
+            <div class="overview-grid">
+              <div class="overview-item"><strong>Pregnancy Week</strong>24</div>
+              <div class="overview-item"><strong>Risk Level</strong>Medium</div>
+              <div class="overview-item"><strong>Active Issue</strong>Severe headache</div>
+              <div class="overview-item"><strong>Previous History</strong>High BP in Week 20</div>
+              <div class="overview-item"><strong>Medication</strong>Iron + prenatal vitamins</div>
+              <div class="overview-item"><strong>Trend</strong>Needs attention</div>
+            </div>
+            <div class="indicator-grid" style="margin-top:10px">
+              <div class="indicator">Sleep<span style="width:62%"></span></div>
+              <div class="indicator">Nutrition<span style="width:72%"></span></div>
+              <div class="indicator">Stress<span style="width:48%"></span></div>
+              <div class="indicator">BP<span style="width:82%"></span></div>
+              <div class="indicator">Activity<span style="width:58%"></span></div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <h3>5. Active issues vs history</h3>
+            <div class="tabs">
+              <button class="tab-btn active" data-issue-tab="active">Active Issues</button>
+              <button class="tab-btn" data-issue-tab="history">History</button>
+            </div>
+            <div class="issue-list" id="activeIssues">
+              <div class="issue-row"><strong>Severe headache</strong><span class="status-tag red">High priority</span></div>
+              <div class="issue-row"><strong>Mild hypertension</strong><span class="status-tag yellow">Monitoring</span></div>
+              <div class="issue-row"><strong>Low iron</strong><span class="status-tag green">Medication</span></div>
+            </div>
+            <div class="issue-list" id="historyIssues" hidden>
+              <div class="issue-row"><strong>Nausea</strong><span class="status-tag green">Resolved</span></div>
+              <div class="issue-row"><strong>Back pain</strong><span class="status-tag green">AI-guided</span></div>
+              <div class="issue-row"><strong>Bleeding</strong><span class="status-tag red">Doctor consulted</span></div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <h3>6. Doctor dashboard</h3>
+            <div class="doctor-metrics">
+              <div class="metric"><strong>53</strong>Today's patients</div>
+              <div class="metric"><strong>3</strong>Critical</div>
+              <div class="metric"><strong>9</strong>Needs review</div>
+              <div class="metric"><strong>41</strong>AI-handled</div>
+              <div class="metric"><strong>4.3h</strong>Time saved</div>
+              <div class="metric"><strong>12</strong>Summaries</div>
+            </div>
+            <div class="critical-list">
+              <div class="critical-patient"><strong>Ananya R. - Week 24</strong>Severe headache + high BP - High</div>
+              <div class="critical-patient"><strong>Priya S. - Week 30</strong>Bleeding - High</div>
+              <div class="critical-patient"><strong>Neha T. - Week 28</strong>Reduced fetal movement - High</div>
+            </div>
+            <div class="complaint-tags">
+              <span>Nausea</span><span>Headache</span><span>Back pain</span><span>Fatigue</span><span>Heartburn</span>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <h3>7. AI summary for doctor</h3>
+            <div class="summary-grid">
+              <div class="summary-row"><strong>Patient</strong><span>Ananya R.</span></div>
+              <div class="summary-row"><strong>Week</strong><span>24</span></div>
+              <div class="summary-row"><strong>Complaint</strong><span>Severe headache</span></div>
+              <div class="summary-row"><strong>Started</strong><span>3 hours ago</span></div>
+              <div class="summary-row"><strong>Associated symptoms</strong><span>Blurred vision</span></div>
+              <div class="summary-row"><strong>Previous history</strong><span>High BP in Week 20</span></div>
+              <div class="summary-row"><strong>AI recommendation</strong><span>Possible hypertensive concern</span></div>
+              <div class="summary-row"><strong>Priority</strong><span>HIGH</span></div>
+              <div class="summary-row"><strong>Suggested action</strong><span>Doctor review recommended</span></div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <h3>8. System flow</h3>
+            <div class="system-flow">
+              <div class="flow-step"><strong>Patient speaks to ONI</strong>Natural symptom description</div>
+              <div class="flow-step"><strong>AI understands</strong>Context, severity, and history</div>
+              <div class="flow-step"><strong>AI classifies severity</strong>Green, yellow, or red</div>
+              <div class="flow-step"><strong>Routine cases handled</strong>Simple guidance without doctor load</div>
+              <div class="flow-step"><strong>Severe cases summarized</strong>Doctor gets structured context</div>
+              <div class="flow-step"><strong>Outcome saved</strong>Health timeline becomes richer</div>
+            </div>
+          </article>
+
+          <div class="principle-box">ONI does not replace doctors. ONI reduces repetitive work and helps doctors focus on patients who actually need attention.</div>
+        </section>
+
         <nav class="bottom-nav" aria-label="Dashboard navigation">
-          <div class="nav-item active"><span>âŒ‚</span>Home</div>
-          <div class="nav-item"><span>â–£</span>Journey</div>
+          <button class="nav-item active" id="homeTab"><span>Home</span>Home</button>
+          <div class="nav-item"><span>Journey</span>Journey</div>
           <button class="ask-oni">Ask<br />ONI</button>
-          <div class="nav-item"><span>â—‡</span>Learn</div>
-          <div class="nav-item"><span>â—‹</span>Profile</div>
+          <div class="nav-item"><span>Learn</span>Learn</div>
+          <button class="nav-item" id="profileTab"><span>Profile</span>Profile</button>
         </nav>
 
         <section class="growth-sheet-wrap" id="growthSheet">
@@ -1805,10 +2232,10 @@
                 <h2 id="growthSheetTitle">Week 24</h2>
                 <p>Your baby this week</p>
               </div>
-              <button class="close-sheet" id="closeGrowthSheet" aria-label="Close">Ã—</button>
+              <button class="close-sheet" id="closeGrowthSheet" aria-label="Close">&times;</button>
             </div>
             <div class="sheet-grid">
-              <div class="womb-preview">â™¡</div>
+              <div class="womb-preview">Heart</div>
               <div class="fact-card">
                 <strong>Baby Size</strong>
                 <p id="sheetSize">About the size of a papaya. Around 30 cm and 600 g.</p>
@@ -1840,6 +2267,11 @@
       const bellyZone = document.getElementById("bellyZone");
       const babyBubble = document.getElementById("babyBubble");
       const growthSheet = document.getElementById("growthSheet");
+      const dashboard = document.querySelector(".dashboard");
+      const profileTab = document.getElementById("profileTab");
+      const homeTab = document.getElementById("homeTab");
+      const activeIssues = document.getElementById("activeIssues");
+      const historyIssues = document.getElementById("historyIssues");
       const assessmentStepLabel = document.getElementById("assessmentStepLabel");
       const assessmentProgress = document.getElementById("assessmentProgress");
       const assessmentCopy = document.getElementById("assessmentCopy");
@@ -1920,6 +2352,28 @@
       document.querySelectorAll(".pref").forEach((button) => {
         button.addEventListener("click", () => {
           app.className = "phone is-dashboard";
+        });
+      });
+
+      profileTab.addEventListener("click", () => {
+        dashboard.classList.add("profile-mode");
+        profileTab.classList.add("active");
+        homeTab.classList.remove("active");
+      });
+
+      homeTab.addEventListener("click", () => {
+        dashboard.classList.remove("profile-mode");
+        homeTab.classList.add("active");
+        profileTab.classList.remove("active");
+      });
+
+      document.querySelectorAll("[data-issue-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("[data-issue-tab]").forEach((tab) => tab.classList.remove("active"));
+          button.classList.add("active");
+          const showHistory = button.dataset.issueTab === "history";
+          activeIssues.hidden = showHistory;
+          historyIssues.hidden = !showHistory;
         });
       });
 
