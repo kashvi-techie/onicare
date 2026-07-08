@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -384,6 +384,7 @@
         animation: motherBreath 6.4s ease-in-out 4300ms infinite alternate;
       }
 
+      .phone.is-assessment .mother-wrap,
       .phone.is-phone .mother-wrap,
       .phone.is-otp .mother-wrap,
       .phone.is-consent .mother-wrap {
@@ -445,10 +446,12 @@
         animation: optionsIn 860ms var(--spring) 5200ms forwards;
       }
 
+      .phone.is-assessment .welcome,
       .phone.is-phone .welcome,
       .phone.is-otp .welcome,
       .phone.is-consent .welcome,
       .phone.is-dashboard .welcome,
+      .phone.is-assessment .options,
       .phone.is-phone .options,
       .phone.is-otp .options,
       .phone.is-consent .options,
@@ -528,6 +531,7 @@
 
       .phone-card,
       .sheet,
+      .assessment-onboarding,
       .otp,
       .consent,
       .dashboard {
@@ -556,6 +560,149 @@
         transform: translateY(0);
         pointer-events: auto;
         transition: opacity 380ms ease 240ms, transform 820ms var(--spring) 240ms;
+      }
+
+      .assessment-onboarding {
+        left: 18px;
+        right: 18px;
+        top: 146px;
+        bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        padding: 18px;
+        border-radius: 30px;
+        background: rgba(255, 250, 246, 0.84);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        box-shadow: 0 22px 70px rgba(97, 45, 49, 0.14);
+        backdrop-filter: blur(22px);
+        opacity: 0;
+        transform: translateY(90px);
+        pointer-events: none;
+      }
+
+      .phone.is-assessment .assessment-onboarding {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        transition: opacity 380ms ease 160ms, transform 820ms var(--spring) 160ms;
+      }
+
+      .assessment-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      .assessment-skip {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .assessment-progress {
+        height: 7px;
+        margin: 14px 0 18px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(87, 58, 71, 0.1);
+      }
+
+      .assessment-progress span {
+        display: block;
+        width: 20%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #ff8178, #bda6e8);
+        transition: width 460ms var(--spring);
+      }
+
+      .oni-avatar {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        color: #fff;
+        background: linear-gradient(135deg, #d8c6f1, #9c7bdd);
+        font-weight: 900;
+        box-shadow: 0 16px 34px rgba(128, 92, 178, 0.24);
+      }
+
+      .assessment-copy {
+        min-height: 142px;
+        margin-top: 14px;
+        padding: 16px;
+        border-radius: 24px 24px 24px 8px;
+        background: rgba(255, 255, 255, 0.76);
+        color: var(--ink);
+        font-size: 17px;
+        font-weight: 850;
+        line-height: 1.35;
+        animation: softFade 360ms ease both;
+      }
+
+      .assessment-copy p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+
+      .assessment-body {
+        display: grid;
+        gap: 10px;
+        margin-top: auto;
+      }
+
+      .assessment-field,
+      .assessment-choice,
+      .mood-choice {
+        width: 100%;
+        border: 1px solid rgba(117, 79, 88, 0.15);
+        border-radius: 18px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.74);
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+      }
+
+      .assessment-field {
+        color: var(--muted);
+      }
+
+      .assessment-choice {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 850;
+        cursor: pointer;
+      }
+
+      .mood-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .mood-choice {
+        text-align: center;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .assessment-note {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45;
       }
 
       .phone-card h2,
@@ -1363,6 +1510,11 @@
         to { transform: scale(1.02); }
       }
 
+      @keyframes softFade {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
       @keyframes waveRise {
         to { opacity: 1; transform: translateY(0); }
       }
@@ -1519,13 +1671,24 @@
 
       <section class="options">
         <button class="choice primary" id="pregnancyCare" data-testid="pregnancy-care">
-          <span class="choice-icon">○</span>
+          <span class="choice-icon">â—‹</span>
           <span class="choice-main"><span class="choice-title">Pregnancy Care</span><span>&gt;</span></span>
         </button>
         <button class="choice secondary" id="periodCare" data-testid="period-care">
-          <span class="choice-icon">○</span>
+          <span class="choice-icon">â—‹</span>
           <span class="choice-main"><span class="choice-title">Period Care</span><span class="coming">Coming Soon</span></span>
         </button>
+      </section>
+
+      <section class="assessment-onboarding" aria-label="AI guided onboarding assessment">
+        <div class="assessment-top">
+          <span id="assessmentStepLabel">Question 1 of 5</span>
+          <button class="assessment-skip" id="assessmentSkip">Skip</button>
+        </div>
+        <div class="assessment-progress" aria-hidden="true"><span id="assessmentProgress"></span></div>
+        <div class="oni-avatar">ONI</div>
+        <div class="assessment-copy" id="assessmentCopy"></div>
+        <div class="assessment-body" id="assessmentBody"></div>
       </section>
 
       <section class="phone-card" aria-label="Phone number entry">
@@ -1584,7 +1747,7 @@
             <p id="dashWeekCopy">You're in Week 24.</p>
           </div>
           <div class="dash-icons">
-            <button class="icon-btn" aria-label="Notifications">♡</button>
+            <button class="icon-btn" aria-label="Notifications">â™¡</button>
             <button class="icon-btn partner-on" aria-label="Partner mode" title="Partner mode">P</button>
           </div>
         </div>
@@ -1604,7 +1767,7 @@
         </section>
 
         <button class="growth-card" id="growthCard" aria-label="Open baby growth details">
-          <div class="growth-baby">♡</div>
+          <div class="growth-baby">â™¡</div>
           <div class="growth-copy">
             <strong id="growthTitle">Week 24</strong>
             <span id="growthText">Your baby is about the size of a papaya. Facial muscles continue developing this week.</span>
@@ -1618,20 +1781,20 @@
         </button>
 
         <div class="quick-actions" aria-label="Quick actions">
-          <button class="quick-action"><span>♡</span>Ask</button>
-          <button class="quick-action"><span>◌</span>Meds</button>
-          <button class="quick-action"><span>•</span>Water</button>
+          <button class="quick-action"><span>â™¡</span>Ask</button>
+          <button class="quick-action"><span>â—Œ</span>Meds</button>
+          <button class="quick-action"><span>â€¢</span>Water</button>
           <button class="quick-action"><span>+</span>Symptoms</button>
-          <button class="quick-action"><span>◦</span>Kicks</button>
-          <button class="quick-action"><span>□</span>Visits</button>
+          <button class="quick-action"><span>â—¦</span>Kicks</button>
+          <button class="quick-action"><span>â–¡</span>Visits</button>
         </div>
 
         <nav class="bottom-nav" aria-label="Dashboard navigation">
-          <div class="nav-item active"><span>⌂</span>Home</div>
-          <div class="nav-item"><span>▣</span>Journey</div>
+          <div class="nav-item active"><span>âŒ‚</span>Home</div>
+          <div class="nav-item"><span>â–£</span>Journey</div>
           <button class="ask-oni">Ask<br />ONI</button>
-          <div class="nav-item"><span>◇</span>Learn</div>
-          <div class="nav-item"><span>○</span>Profile</div>
+          <div class="nav-item"><span>â—‡</span>Learn</div>
+          <div class="nav-item"><span>â—‹</span>Profile</div>
         </nav>
 
         <section class="growth-sheet-wrap" id="growthSheet">
@@ -1642,10 +1805,10 @@
                 <h2 id="growthSheetTitle">Week 24</h2>
                 <p>Your baby this week</p>
               </div>
-              <button class="close-sheet" id="closeGrowthSheet" aria-label="Close">×</button>
+              <button class="close-sheet" id="closeGrowthSheet" aria-label="Close">Ã—</button>
             </div>
             <div class="sheet-grid">
-              <div class="womb-preview">♡</div>
+              <div class="womb-preview">â™¡</div>
               <div class="fact-card">
                 <strong>Baby Size</strong>
                 <p id="sheetSize">About the size of a papaya. Around 30 cm and 600 g.</p>
@@ -1677,7 +1840,49 @@
       const bellyZone = document.getElementById("bellyZone");
       const babyBubble = document.getElementById("babyBubble");
       const growthSheet = document.getElementById("growthSheet");
+      const assessmentStepLabel = document.getElementById("assessmentStepLabel");
+      const assessmentProgress = document.getElementById("assessmentProgress");
+      const assessmentCopy = document.getElementById("assessmentCopy");
+      const assessmentBody = document.getElementById("assessmentBody");
+      let assessmentStep = 0;
       let bellyTapTimer;
+
+      const assessmentSteps = [
+        {
+          copy: "Welcome to ONI Care.<p>I'm here to understand you first, so I can support you better.</p><br />Hi 👋<br />May I know your name?",
+          body: '<input class="assessment-field" id="assessmentName" value="Sarah" aria-label="Your name" /><button class="btn" data-next-assessment>Continue</button><div class="assessment-note">Saved automatically. You can skip anytime.</div>'
+        },
+        {
+          copy: "Nice to meet you, Sarah.<p>Are you currently...</p>",
+          body: '<button class="assessment-choice" data-next-assessment>Pregnant <span>○</span></button><button class="assessment-choice" data-next-assessment>Planning Pregnancy <span>○</span></button><button class="assessment-choice" data-next-assessment>Period Care <span>○</span></button><button class="assessment-choice" data-next-assessment>Just Exploring <span>○</span></button>'
+        },
+        {
+          copy: "Great.<p>Let's understand your journey together.</p>What week are you in?",
+          body: '<button class="assessment-choice" data-next-assessment>Week 8 <span>○</span></button><button class="assessment-choice" data-next-assessment>Week 12 <span>○</span></button><button class="assessment-choice" data-next-assessment>Week 24 <span>○</span></button><button class="assessment-choice" data-next-assessment>Not sure yet <span>○</span></button>'
+        },
+        {
+          copy: "How have you been feeling recently?<p>One answer is enough for today.</p>",
+          body: '<div class="mood-grid"><button class="mood-choice" data-next-assessment>😊<br />Great</button><button class="mood-choice" data-next-assessment>🙂<br />Okay</button><button class="mood-choice" data-next-assessment>😔<br />Tired</button><button class="mood-choice" data-next-assessment>🤢<br />Nauseous</button><button class="mood-choice" data-next-assessment style="grid-column:1 / -1">😣<br />Pain</button></div>'
+        },
+        {
+          copy: "Oh, nausea is very common around this stage.<p>I'm asking a few more questions so I can personalise everything, but not all today.</p>",
+          body: '<div class="assessment-field">Day 1 complete. ONI will learn sleep, water, doctor, and food habits gradually over the next few days.</div><button class="btn" data-finish-assessment>Continue</button><div class="assessment-note">People continue conversations. People abandon forms.</div>'
+        }
+      ];
+
+      function renderAssessment(step = 0) {
+        assessmentStep = step;
+        const current = assessmentSteps[assessmentStep];
+        assessmentStepLabel.textContent = `Question ${assessmentStep + 1} of ${assessmentSteps.length}`;
+        assessmentProgress.style.width = `${((assessmentStep + 1) / assessmentSteps.length) * 100}%`;
+        assessmentCopy.innerHTML = current.copy;
+        assessmentBody.innerHTML = current.body;
+        assessmentBody.querySelectorAll("[data-next-assessment]").forEach((button) => {
+          button.addEventListener("click", () => renderAssessment(Math.min(assessmentStep + 1, assessmentSteps.length - 1)));
+        });
+        const finish = assessmentBody.querySelector("[data-finish-assessment]");
+        if (finish) finish.addEventListener("click", () => app.className = "phone is-phone");
+      }
 
       document.getElementById("periodCare").addEventListener("click", () => {
         periodSheet.classList.add("show");
@@ -1692,6 +1897,11 @@
       });
 
       document.getElementById("pregnancyCare").addEventListener("click", () => {
+        app.className = "phone is-assessment";
+        renderAssessment(0);
+      });
+
+      document.getElementById("assessmentSkip").addEventListener("click", () => {
         app.className = "phone is-phone";
       });
 
@@ -1747,3 +1957,5 @@
     </script>
   </body>
 </html>
+
+
